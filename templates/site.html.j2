@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ name }}{% if city %} | {{ city }}{% endif %}</title>
+    <meta name="description" content="{{ content.hero_subhead }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-stone-50 text-stone-900 antialiased">
+    <header class="sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div>
+          <p class="text-lg font-bold tracking-tight">{{ name }}</p>
+          {% if category or city %}
+          <p class="text-sm text-stone-600">{{ category or "Local service" }}{% if city %} in {{ city }}{% endif %}</p>
+          {% endif %}
+        </div>
+        {% if phone %}
+        <a class="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-800" href="tel:{{ phone|replace(' ', '') }}">{{ phone }}</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <main>
+      <section class="border-b border-stone-200 bg-white">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:py-16">
+          <div class="flex flex-col justify-center">
+            <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-blue-700">{{ category or "Local service" }}</p>
+            <h1 class="text-4xl font-bold tracking-tight text-stone-950 sm:text-5xl">{{ content.hero_headline }}</h1>
+            <p class="mt-4 max-w-2xl text-lg leading-8 text-stone-700">{{ content.hero_subhead }}</p>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              {% if phone %}
+              <a class="rounded-md bg-blue-700 px-5 py-3 font-semibold text-white shadow-sm hover:bg-blue-800" href="tel:{{ phone|replace(' ', '') }}">{{ content.cta_primary }}</a>
+              {% else %}
+              <span class="rounded-md bg-blue-700 px-5 py-3 font-semibold text-white shadow-sm">{{ content.cta_primary }}</span>
+              {% endif %}
+              {% if rating %}
+              <span class="text-sm text-stone-600">{{ rating }} stars{% if review_count %} from {{ review_count }} reviews{% endif %}</span>
+              {% endif %}
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100 shadow-sm">
+            {% if photo_urls and photo_urls[0] %}
+            <img class="h-72 w-full object-cover sm:h-96" src="{{ photo_urls[0] }}" alt="{{ name }} work photo">
+            {% else %}
+            <div class="flex h-72 w-full items-center justify-center bg-stone-200 px-8 text-center text-stone-600 sm:h-96">
+              <span class="text-lg font-semibold">{{ name }}</span>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div class="mb-6">
+          <p class="text-sm font-semibold uppercase tracking-wide text-blue-700">Services</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight">How we can help</h2>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {% for service in content.services %}
+          <div class="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
+            <div class="mb-3 h-1.5 w-12 rounded-full bg-blue-700"></div>
+            <h3 class="font-semibold text-stone-950">{{ service }}</h3>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="border-y border-stone-200 bg-white">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[.9fr_1.1fr]">
+          <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+            {% if photo_urls|length > 1 and photo_urls[1] %}
+            <img class="h-72 w-full object-cover" src="{{ photo_urls[1] }}" alt="{{ name }} service photo">
+            {% else %}
+            <div class="flex h-72 w-full items-center justify-center bg-stone-200 px-8 text-center text-stone-600">
+              <span>Local service for {{ city or "the area" }}</span>
+            </div>
+            {% endif %}
+          </div>
+          <div class="flex flex-col justify-center">
+            <p class="text-sm font-semibold uppercase tracking-wide text-blue-700">About</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight">A straightforward local crew</h2>
+            <p class="mt-4 text-lg leading-8 text-stone-700">{{ content.about_paragraph }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div class="mb-6">
+          <p class="text-sm font-semibold uppercase tracking-wide text-blue-700">Reviews</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight">What customers mention</h2>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          {% for review in content.review_pullquotes %}
+          <figure class="rounded-lg border border-stone-200 bg-white p-6 shadow-sm">
+            <blockquote class="leading-7 text-stone-700">“{{ review.quote }}”</blockquote>
+            <figcaption class="mt-4 text-sm font-semibold text-stone-950">— {{ review.author }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="border-t border-stone-200 bg-white">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wide text-blue-700">Contact</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight">Get in touch</h2>
+            <dl class="mt-6 space-y-4 text-stone-700">
+              {% if address %}
+              <div>
+                <dt class="font-semibold text-stone-950">Address</dt>
+                <dd>{{ address }}</dd>
+              </div>
+              {% endif %}
+              {% if phone %}
+              <div>
+                <dt class="font-semibold text-stone-950">Phone</dt>
+                <dd><a class="text-blue-700 hover:text-blue-800" href="tel:{{ phone|replace(' ', '') }}">{{ phone }}</a></dd>
+              </div>
+              {% endif %}
+            </dl>
+            {% if hours %}
+            <div class="mt-8 overflow-hidden rounded-lg border border-stone-200">
+              <table class="w-full text-left text-sm">
+                <tbody class="divide-y divide-stone-200">
+                  {% for item in hours %}
+                  <tr>
+                    <th class="bg-stone-50 px-4 py-3 font-semibold text-stone-950">{{ item.day }}</th>
+                    <td class="px-4 py-3 text-stone-700">{{ item.hours }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% endif %}
+          </div>
+          <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+            {% if lat and lng %}
+            <iframe class="h-80 w-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ lat }},{{ lng }}&output=embed" title="Map for {{ name }}"></iframe>
+            {% else %}
+            <div class="flex h-80 items-center justify-center px-8 text-center text-stone-600">Map unavailable</div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-stone-200 bg-stone-100">
+      <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-stone-600 sm:px-6">
+        Draft site prepared by SiteSnipe — not affiliated with {{ name }}
+      </div>
+    </footer>
+  </body>
+</html>
